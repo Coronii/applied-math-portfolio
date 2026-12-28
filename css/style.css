@@ -12,10 +12,12 @@
   --night: #091230;
   --gold: #ffb52e;
   --mint: #c9f0d5;
+  --street: clamp(110px, min(21vh, 30vw), 180px);
+  --runner: 80px;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+html { scroll-behavior: smooth; scroll-padding: 24px 0 var(--street); }
 body { margin: 0; background: var(--peach); color: var(--navy); font: 400 1.0625rem/1.65 "Open Sans", system-ui, sans-serif; }
 img, video, canvas { display: block; max-width: 100%; height: auto; }
 .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
@@ -67,6 +69,24 @@ blockquote { margin: 0; font: 500 1.4rem/1.35 "Pixelify Sans", monospace; }
 figure { margin: 0; }
 figure img, figure video { width: 100%; border-radius: 16px; }
 figure video { aspect-ratio: 16 / 9; background: var(--night); }
+
+/* A colored glow under every picture; it brightens as the picture lifts on hover. */
+figure, .steps { --glow: 255 90 38; }
+.series figure, .series .steps { --glow: 255 181 46; }
+#prelab figure, #activity-02 figure, #setup figure { --glow: 122 60 220; }
+#shape-protocol figure { --glow: 0 150 175; }
+figure img, figure video, .steps img { box-shadow: 0 16px 32px -10px rgb(var(--glow) / .5); transition: translate .25s ease-out, scale .25s ease-out, box-shadow .25s ease-out, filter .25s ease-out; }
+#id-card figure img { box-shadow: none; filter: drop-shadow(0 14px 14px rgb(var(--glow) / .35)); }
+.id-card { transition: transform .7s cubic-bezier(.2, .8, .2, 1), translate .25s ease-out; }
+@media (hover: hover) {
+  figure img:hover, figure video:hover, .steps a:hover img { box-shadow: 0 22px 44px -8px rgb(var(--glow) / .85), 0 0 0 3px rgb(var(--glow) / .7); }
+  #id-card figure img:hover { box-shadow: none; filter: drop-shadow(0 18px 18px rgb(var(--glow) / .65)); }
+  .id-card:hover .face { filter: drop-shadow(0 22px 24px rgb(255 90 38 / .55)); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  figure img:hover, .steps a:hover img { translate: 0 -6px; scale: 1.015; }
+  .id-card:hover { translate: 0 -6px; }
+}
 figcaption { font-size: .9375rem; margin-top: 10px; }
 .stack { display: grid; gap: 16px; }
 .stack figcaption { margin-top: -6px; }
@@ -75,9 +95,28 @@ figcaption { font-size: .9375rem; margin-top: 10px; }
 .pair.three { grid-template-columns: repeat(3, 1fr); }
 .page { max-width: 380px; }
 blockquote + .after { margin-top: 1em; }
+blockquote + .btn { margin-top: 20px; }
 .later { margin-top: 24px; }
 
 #sky { position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh; max-width: none; aspect-ratio: auto; image-rendering: pixelated; pointer-events: none; }
+
+/* Endless street, docked to the bottom. Page content fades out behind the rooftops. */
+#street { position: fixed; inset: auto 0 0; height: var(--street); z-index: 3; overflow: hidden; pointer-events: none; }
+.scene, .layer, .haze { position: absolute; inset: 0; }
+.scene { transition: filter .6s; }
+.night .scene { filter: brightness(.55) saturate(.85) hue-rotate(8deg); }
+.haze { background: linear-gradient(transparent, #f9dcb0 48%); }
+.haze.dark { background: linear-gradient(transparent, var(--night) 48%); opacity: 0; transition: opacity .6s; }
+.night .haze.dark { opacity: 1; }
+.layer { right: auto; width: calc(100% + var(--street) * 3072 / 360); background: 0 0 / auto 100% repeat-x; will-change: transform; }
+.far { background-image: url("../assets/street/street-far.webp"); }
+.layer.back { background-image: url("../assets/street/street-back.webp"); }
+.main { background-image: url("../assets/street/street-main.webp"); }
+.road { background-image: url("../assets/street/street-road.webp"); }
+.runner { position: absolute; left: 20%; bottom: calc(var(--street) * .045); width: var(--runner); aspect-ratio: 1; padding: 0; border: 0; cursor: pointer; pointer-events: auto; background: url("../assets/street/runner.png") 0 0 / 1400% 100% no-repeat; image-rendering: pixelated; filter: drop-shadow(0 0 2px #fff6e0) drop-shadow(0 0 1px #fff6e0); }
+.night .runner { filter: brightness(.9) drop-shadow(0 0 5px rgb(255 181 46 / .8)); }
+.pause { position: absolute; right: 16px; bottom: 10px; pointer-events: auto; cursor: pointer; font: 500 .9375rem/1 "Pixelify Sans", monospace; min-height: 32px; padding: 6px 12px; border: 0; border-radius: 8px; background: var(--navy); color: #fff; }
+.pause:hover { background: var(--teal); }
 
 /* The vector works sit under a night sky, like the activities themselves. */
 .series { position: relative; isolation: isolate; background: var(--night); color: #fbeed8; padding-block: 72px 24px; margin-block: 48px; }
@@ -119,12 +158,13 @@ canvas { width: 100%; aspect-ratio: 2 / 1; }
 input[type="range"] { width: 100%; height: 32px; margin: 0; accent-color: var(--gold); }
 
 footer { background: var(--navy); color: #fff; margin-top: 72px; }
-footer img { width: 100%; min-height: 130px; object-fit: cover; }
-footer .wrap { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 32px; padding-block: 36px; }
+footer .wrap { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 32px; padding-block: 36px calc(var(--street) + 24px); }
 footer p { margin: 0; }
 footer a { color: var(--gold); }
 
+@media (max-height: 480px) { :root { --street: 80px; --runner: 40px !important; } }
 @media (max-width: 860px) {
+  :root { --runner: 60px; }
   .hero, .work, .demo, footer .wrap { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 40px; padding-block: 24px 64px; }
   .work { padding-block: 48px; }
@@ -138,6 +178,7 @@ footer a { color: var(--gold); }
   html { scroll-behavior: auto; }
   .id-card { transition: none; }
   .series::before { animation: none; }
+  figure img, figure video, .steps img, .scene, .haze { transition: none; }
 }
 .paper { display: none; }
 
@@ -146,7 +187,8 @@ footer a { color: var(--gold); }
 @media print {
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   body { font-size: 15px; line-height: 1.55; }
-  #sky, .series::before, .series::after, .demo, .top, .skip, .hint, .btn, .web, video { display: none !important; }
+  #sky, #street, .series::before, .series::after, .demo, .top, .skip, .hint, .btn, .web, video { display: none !important; }
+  figure img, .steps img, #id-card figure img { box-shadow: none; filter: none; }
   img.paper { display: block; }
   span.paper { display: inline; }
   .wrap { width: auto; margin: 0; padding-inline: 60px; }

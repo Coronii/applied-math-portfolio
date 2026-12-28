@@ -1,4 +1,4 @@
-// Pixel-art level behind the page. Scrolling down walks through it sideways.
+// Pixel-art sky behind the page: dithered color, clouds and a sun that follows the scroll.
 (() => {
   const PX = 4; // one art pixel = 4 screen pixels
   const SKY = [248, 216, 171], GLOW = [251, 228, 190];
@@ -54,36 +54,12 @@
     }
   }
 
-  const ground = (x, l) => Math.round((l
-    ? 9 + 3 * Math.sin(x / 31) + 2 * Math.sin(x / 13 + 1)
-    : 19 + 6 * Math.sin(x / 47 + 2) + 3 * Math.sin(x / 19)) / 2) * 2;
-  function hills(off, l, color) {
-    c.fillStyle = color;
-    for (let x = 0; x < W; x++) { const h = ground(x + off, l); c.fillRect(x, H - h, 1, h); }
-  }
-
-  const FRONDS = [[-6, 1, 3], [-5, 0, 5], [-2, -1, 5], [1, 0, 5], [4, 1, 3], [-7, 2, 2], [6, 2, 2], [-3, 1, 7]];
-  function palms(off) {
-    const gap = 58, first = Math.floor(off / gap);
-    for (let i = first - 1; i < first + W / gap + 2; i++) {
-      if (rnd(i * 7) < 0.35) continue;
-      const wx = Math.round(i * gap + rnd(i) * 30), x = wx - off, tall = 9 + Math.floor(rnd(i * 5) * 6), y = H - ground(wx, 1);
-      for (let j = 0; j < tall; j++) c.fillRect(x + Math.floor(j / 5), y - j, 2, 1);
-      for (const [a, b, w] of FRONDS) c.fillRect(x + a + Math.floor(tall / 5), y - tall + b, w, 1);
-    }
-  }
-
   function draw(t) {
     const max = document.documentElement.scrollHeight - innerHeight;
     const walk = scrollY / PX;
     c.drawImage(sky, 0, 0);
     sun(max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0);
     clouds(walk * 0.12 + (still.matches ? 0 : t / 700));
-    hills(Math.round(walk * 0.18), 0, "#f7d09c");
-    const near = Math.round(walk * 0.4);
-    c.fillStyle = "#f5c993";
-    palms(near);
-    hills(near, 1, "#f5c993");
   }
 
   // Redraw on scroll, plus 10 times a second for the clouds
