@@ -12,12 +12,12 @@
   --night: #091230;
   --gold: #ffb52e;
   --mint: #c9f0d5;
-  --street: clamp(110px, min(21vh, 30vw), 180px);
-  --runner: 80px;
+  --street: clamp(150px, 21vw, 270px);
+  --runner: 120px;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding: 24px 0 var(--street); }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body { margin: 0; background: var(--peach); color: var(--navy); font: 400 1.0625rem/1.65 "Open Sans", system-ui, sans-serif; }
 img, video, canvas { display: block; max-width: 100%; height: auto; }
 .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
@@ -100,22 +100,16 @@ blockquote + .btn { margin-top: 20px; }
 
 #sky { position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh; max-width: none; aspect-ratio: auto; image-rendering: pixelated; pointer-events: none; }
 
-/* Endless street, docked to the bottom. Page content fades out behind the rooftops. */
-#street { position: fixed; inset: auto 0 0; height: var(--street); z-index: 3; overflow: hidden; pointer-events: none; }
-.scene, .layer, .haze { position: absolute; inset: 0; }
-.scene { transition: filter .6s; }
-.night .scene { filter: brightness(.55) saturate(.85) hue-rotate(8deg); }
-.haze { background: linear-gradient(transparent, #f9dcb0 48%); }
-.haze.dark { background: linear-gradient(transparent, var(--night) 48%); opacity: 0; transition: opacity .6s; }
-.night .haze.dark { opacity: 1; }
+/* Endless street that the footer stands under. */
+#street { position: relative; height: var(--street); margin-top: 72px; overflow: hidden; }
+.scene, .layer { position: absolute; inset: 0; }
 .layer { right: auto; width: calc(100% + var(--street) * 3072 / 360); background: 0 0 / auto 100% repeat-x; will-change: transform; }
 .far { background-image: url("../assets/street/street-far.webp"); }
 .layer.back { background-image: url("../assets/street/street-back.webp"); }
 .main { background-image: url("../assets/street/street-main.webp"); }
 .road { background-image: url("../assets/street/street-road.webp"); }
-.runner { position: absolute; left: 20%; bottom: calc(var(--street) * .045); width: var(--runner); aspect-ratio: 1; padding: 0; border: 0; cursor: pointer; pointer-events: auto; background: url("../assets/street/runner.png") 0 0 / 1400% 100% no-repeat; image-rendering: pixelated; filter: drop-shadow(0 0 2px #fff6e0) drop-shadow(0 0 1px #fff6e0); }
-.night .runner { filter: brightness(.9) drop-shadow(0 0 5px rgb(255 181 46 / .8)); }
-.pause { position: absolute; right: 16px; bottom: 10px; pointer-events: auto; cursor: pointer; font: 500 .9375rem/1 "Pixelify Sans", monospace; min-height: 32px; padding: 6px 12px; border: 0; border-radius: 8px; background: var(--navy); color: #fff; }
+.runner { position: absolute; left: 20%; bottom: calc(var(--street) * .045); width: var(--runner); aspect-ratio: 1; padding: 0; border: 0; cursor: pointer; background: url("../assets/street/runner.png") 0 0 / 1400% 100% no-repeat; image-rendering: pixelated; filter: drop-shadow(0 0 2px #fff6e0) drop-shadow(0 0 1px #fff6e0); }
+.pause { position: absolute; right: 16px; bottom: 10px; cursor: pointer; font: 500 .9375rem/1 "Pixelify Sans", monospace; min-height: 32px; padding: 6px 12px; border: 0; border-radius: 8px; background: var(--navy); color: #fff; }
 .pause:hover { background: var(--teal); }
 
 /* The vector works sit under a night sky, like the activities themselves. */
@@ -157,14 +151,13 @@ canvas { width: 100%; aspect-ratio: 2 / 1; }
 .panel label { display: grid; gap: 4px; }
 input[type="range"] { width: 100%; height: 32px; margin: 0; accent-color: var(--gold); }
 
-footer { background: var(--navy); color: #fff; margin-top: 72px; }
-footer .wrap { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 32px; padding-block: 36px calc(var(--street) + 24px); }
+footer { background: var(--navy); color: #fff; }
+footer .wrap { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 32px; padding-block: 36px; }
 footer p { margin: 0; }
 footer a { color: var(--gold); }
 
-@media (max-height: 480px) { :root { --street: 80px; --runner: 40px !important; } }
 @media (max-width: 860px) {
-  :root { --runner: 60px; }
+  :root { --runner: 80px; }
   .hero, .work, .demo, footer .wrap { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 40px; padding-block: 24px 64px; }
   .work { padding-block: 48px; }
@@ -178,7 +171,7 @@ footer a { color: var(--gold); }
   html { scroll-behavior: auto; }
   .id-card { transition: none; }
   .series::before { animation: none; }
-  figure img, figure video, .steps img, .scene, .haze { transition: none; }
+  figure img, figure video, .steps img { transition: none; }
 }
 .paper { display: none; }
 

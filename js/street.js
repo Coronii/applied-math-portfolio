@@ -1,4 +1,4 @@
-// Endless street along the bottom of the page: Emil Rey's parallax layers from Top Ako,
+// Endless street on top of the footer: Emil Rey's parallax layers from Top Ako,
 // with a small pixel runner. The world loops forever; scrolling makes the runner sprint.
 (() => {
   const RATIO = 3072 / 360; // width of one strip compared to its height
@@ -8,15 +8,15 @@
 
   const street = document.createElement("div");
   street.id = "street";
-  street.innerHTML = `<div class="haze"></div><div class="haze dark"></div><div class="scene">${
+  street.innerHTML = `<div class="scene">${
     LAYERS.map(([n]) => `<div class="layer ${n}"></div>`).join("")
   }</div>
   <button type="button" class="runner" aria-label="Make the runner jump"></button>
   <button type="button" class="pause" aria-pressed="false">Pause</button>`;
-  document.body.append(street);
+  document.querySelector("footer").before(street);
   const layers = [...street.querySelectorAll(".layer")];
   const runner = street.querySelector(".runner"), pause = street.querySelector(".pause");
-  const night = document.querySelector(".series"), foot = document.querySelector("footer");
+  let seen = false;
 
   let height = 0, dist = 0, speed = 0, push = 0, stride = 0, jumpAt = null, paused = still.matches, lastY = scrollY, lastT = 0;
   const label = () => { pause.textContent = paused ? "Play" : "Pause"; pause.setAttribute("aria-pressed", paused); };
@@ -32,17 +32,11 @@
     });
   }
 
-  function light() {
-    const y = innerHeight - height * 0.5, n = night.getBoundingClientRect();
-    street.classList.toggle("night", (n.top < y && n.bottom > y) || foot.getBoundingClientRect().top < y);
-  }
-
   const JUMP = 0.72; // seconds in the air
   function tick(t) {
     const dt = Math.min(0.05, (t - lastT) / 1000); lastT = t;
     const dy = scrollY - lastY; lastY = scrollY;
-    if (dy) light();
-    if (!paused) {
+    if (!paused && seen) {
       // A steady jog, plus a push from scrolling. Scrolling up turns the runner around.
       push += Math.max(-90, Math.min(90, dy)) * 1.6;
       push *= Math.exp(-3.5 * dt);
@@ -70,7 +64,9 @@
 
   runner.addEventListener("click", () => { if (jumpAt === null && !paused) jumpAt = performance.now(); });
   pause.addEventListener("click", () => { paused = !paused; push = 0; label(); });
-  addEventListener("resize", () => { measure(); place(); light(); });
-  measure(); label(); frame(1); place(); light();
+  addEventListener("resize", () => { measure(); place(); });
+  measure(); label(); frame(1); place();
+  // Only animate while the street is on screen
+  new IntersectionObserver((e) => { seen = e[0].isIntersecting; }).observe(street);
   requestAnimationFrame((t) => { lastT = t; tick(t); });
 })();
