@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roniel A. Guiruela | Applied Mathematics in Games</title>
+  <meta name="description" content="Course portfolio of Roniel A. Guiruela, BSEMC - GD3B, for Applied Mathematics in Games.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#works">Skip to the works</a>
+
+  <header class="top wrap">
+    <a class="brand" href="#home">Guiruela</a>
+    <nav aria-label="Main">
+      <a href="#works">Works</a>
+      <a href="#vectors">Vectors</a>
+      <a href="#shape-protocol">Transforms</a>
+      <a href="#liyab">Games</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div>
+        <h1>Roniel A.<br>Guiruela</h1>
+        <p class="course">Applied Mathematics in Games</p>
+        <p>BSEMC - GD3B. These are my submitted works for the course, from an ID card in August to a finished game in December.<span class="web"> Five of them have a demo you can play right on this page.</span></p>
+        <a class="btn" href="#works">See the works</a>
+      </div>
+      <div class="id-wrap">
+        <button class="id-card" type="button" aria-pressed="false" aria-label="Flip the ID card">
+          <img class="face" src="assets/img/id-front.png" width="812" height="512" alt="ID card front: Roniel Guiruela, Game Programmer, nickname Sucari, with skill bars for game design, programming and arts.">
+          <img class="face back" src="assets/img/id-back.png" width="805" height="512" alt="ID card back: ability, bionote, backstory, badges and a Filipino math pickup line.">
+        </button>
+        <p class="hint">Click the card to flip it</p>
+      </div>
+    </section>
+
+    <section class="wrap index" id="works" aria-labelledby="works-title">
+      <h2 id="works-title">Submitted works</h2>
+      <ol>
+        <li><a href="#id-card"><time>Aug 15</time><strong>Developer ID card</strong><span>Introduction</span></a></li>
+        <li><a href="#graphics-pipeline"><time>Aug 18</time><strong>Understanding the graphics pipeline</strong><span>Reflection paper</span></a></li>
+        <li><a href="#prelab"><time>Aug 22</time><strong>Pre-lab game review</strong><span>Distance, probability, damage</span></a></li>
+        <li><a href="#activity-02"><time>Aug 24</time><strong>Week 2: VRAM and rasterization</strong><span>From triangles to pixels</span></a></li>
+        <li><a href="#setup"><time>Aug 27</time><strong>Setting up Unity</strong><span>Tools for the course</span></a></li>
+        <li><a href="#rendering-pipeline"><time>Sep 14</time><strong>Rendering pipeline in Unity</strong><span>Camera, projection</span></a></li>
+        <li><a href="#sibat"><time>Sep 21</time><strong>Sibat Studios branding</strong><span>Team identity</span></a></li>
+        <li><a href="#vector-01"><time>Sep 26</time><strong>Vector Activity 01</strong><span>Coordinates, adding vectors</span></a></li>
+        <li><a href="#vector-02"><time>Oct 3</time><strong>Vector Activity 02</strong><span>Magnitude, Pythagorean theorem</span></a></li>
+        <li><a href="#vector-03"><time>Oct 10</time><strong>Vector Activity 03: Untangle</strong><span>Cross product, line intersection</span></a></li>
+        <li><a href="#shape-protocol"><time>Oct 15</time><strong>TRS Lab: Shape Protocol</strong><span>Translate, rotate, scale</span></a></li>
+        <li><a href="#liyab"><time>Nov</time><strong>Liyab sa Kailaliman</strong><span>Angles, distance, interpolation</span></a></li>
+        <li><a href="#top-ako"><time>Dec</time><strong>Top Ako</strong><span>Projectile motion</span></a></li>
+      </ol>
+    </section>
+
+    <article class="work wrap" id="id-card">
+      <div class="text">
+        <p class="date">August 15, 2026</p>
+        <h2>Developer ID card</h2>
+        <p>A two-sided card that introduces me as a game developer: my role, my skills, a short bionote and a backstory for my persona, Sucari.</p>
+        <p>It also carries my entry for a Filipino math pickup line:</p>
+        <blockquote lang="fil">Solving for X, pero sarili ko di ko ma-solve. Constant ang problema!</blockquote>
+      </div>
+      <figure class="stack">
+        <img src="assets/img/id-front.png" width="812" height="512" alt="Front of the ID card" loading="lazy">
+        <img src="assets/img/id-back.png" width="805" height="512" alt="Back of the ID card" loading="lazy">
+      </figure>
+    </article>
+
+    <article class="work wrap" id="graphics-pipeline">
+      <div class="text">
+        <p class="date">August 18, 2026</p>
+        <h2>Understanding the graphics pipeline</h2>
+        <p>A reflection on how geometry becomes the flat image on a monitor. The idea that stayed with me is that each stage answers its own question.</p>
+        <blockquote>Vertex processing answers “Where is this geometry?”, while fragment processing answers “What should those covered locations look like?”</blockquote>
+        <p class="after">I used to confuse fragments with final pixels. A fragment is only a candidate, and it still has to pass depth testing and blending.</p>
+        <a class="btn" href="assets/files/graphics-pipeline-reflection.pdf">Open the paper (PDF)</a>
+      </div>
+      <figure class="page">
+        <img src="assets/img/graphics-pipeline.jpg" width="800" height="1035" alt="Reflection paper titled Understanding the Graphics Pipeline" loading="lazy">
+      </figure>
+    </article>
+
+    <article class="work wrap" id="prelab">
+      <div class="text">
+        <p class="date">August 22, 2026</p>
+        <h2>Pre-lab game review</h2>
+        <p>A look at the math running under two games I chose: Soul Knight and Genshin Impact.</p>
+        <p>In Soul Knight, distance and direction decide where a shot goes, and probability decides critical hits and loot. In Genshin Impact, an area attack is a circle test: a target is hit when its distance from the center is no more than the radius.</p>
+        <p class="formula">d = √((x₂ − x₁)² + (y₂ − y₁)²)</p>
+        <p class="formula">expected crit multiplier = 1 + CR · CD</p>
+        <a class="btn" href="assets/files/prelab-game-review.pdf">Open the pages (PDF)</a>
+      </div>
+      <figure class="pair three">
+        <img src="assets/img/prelab-1.jpg" width="800" height="1131" alt="Infographic: Mathematics behind Soul Knight" loading="lazy">
+        <img src="assets/img/prelab-2.jpg" width="800" height="1131" alt="Infographic: Mathematics behind Genshin Impact, 3D space and damage" loading="lazy">
+        <img src="assets/img/prelab-3.jpg" width="800" height="1131" alt="Infographic: Mathematics behind Genshin Impact, cooldowns and artifacts" loading="lazy">
+      </figure>
+    </article>
+
+    <article class="work wrap" id="activity-02">
+      <div class="text">
+        <p class="date">August 24, 2026</p>
+        <h2>Week 2: VRAM and rasterization</h2>
+        <p>One page on what the GPU does with a triangle. Rasterization maps 3D points, lines and triangles onto a 2D grid and outputs fragments. Fragment operations then light them, test them and blend them.</p>
+        <p>VRAM sits beside all of this as fast local storage, so the GPU does not wait for files from system memory.</p>
+        <a class="btn" href="assets/files/activity-02-rasterization.pdf">Open the pages (PDF)</a>
+      </div>
+      <figure class="page">
+        <img src="assets/img/activity-02.jpg" width="800" height="1131" alt="One-page diagram from primitive to rasterization to fragment operation" loading="lazy">
+      </figure>
+    </article>
+
+    <article class="work wrap" id="setup">
+      <div class="text">
+        <p class="date">August 27, 2026</p>
+        <h2>Setting up Unity</h2>
+        <p>The tools I installed for the course: Unity 2022.3 LTS, Visual Studio with the Unity workload, and GitHub Desktop for source control.</p>
+        <a class="btn" href="assets/files/setting-up-unity.pdf">Open the pages (PDF)</a>
+      </div>
+      <figure class="pair">
+        <img src="assets/img/setup-1.jpg" width="800" height="1131" alt="Unity Hub and GitHub Desktop installed" loading="lazy">
+        <img src="assets/img/setup-2.jpg" width="800" height="1131" alt="Visual Studio version and installed workloads" loading="lazy">
+      </figure>
+    </article>
+
+    <article class="work wrap" id="rendering-pipeline">
+      <div class="text">
+        <p class="date">September 14, 2026</p>
+        <h2>Rendering pipeline in Unity</h2>
+        <p>I went looking for the rendering pipeline inside my own Unity project. Gizmos showed me how objects and cameras relate, and moving the camera showed how its transform decides what the player sees.</p>
+        <p>Switching the camera made projection clear. In perspective, farther objects look smaller. In orthographic, distance does not change their size.</p>
+        <blockquote>Before, I used to see rendering simply as the process of “displaying the game”.</blockquote>
+        <a class="btn" href="assets/files/rendering-pipeline.pdf">Open the pages (PDF)</a>
+      </div>
+      <figure class="pair">
+        <img src="assets/img/rendering-1.jpg" width="800" height="1131" alt="Rendering Pipeline paper, page 1, with Unity editor screenshots" loading="lazy">
+        <img src="assets/img/rendering-2.jpg" width="800" height="1131" alt="Rendering Pipeline paper, page 2, on camera projection" loading="lazy">
+      </figure>
+    </article>
+
+    <article class="work wrap" id="sibat">
+      <div class="text">
+        <p class="date">September 21, 2026 · Group</p>
+        <h2>Sibat Studios branding</h2>
+        <p>The logo and brand sheet of our group. A <span lang="fil">sibat</span> is a spear, so the mark is an S shaped around a spearhead.</p>
+        <p>The sheet sets the red, white and yellow palettes, then tests the logo on six backgrounds and in black and white.</p>
+        <p class="team"><strong>Team:</strong> Talib, Guiruela, Leona, Madera, Purisima, Rey</p>
+        <a class="btn" href="assets/files/sibat-studios-branding.pdf">Open the brand sheet (PDF)</a>
+      </div>
+      <figure class="pair">
+        <img src="assets/img/branding-1.jpg" width="900" height="1273" alt="Brand sheet cover with the Sibat Studios spear logo" loading="lazy">
+        <img src="assets/img/branding-2.jpg" width="900" height="1273" alt="Brand sheet page with color palettes and the logo on six backgrounds" loading="lazy">
+      </figure>
+    </article>
+
+    <section class="series" id="vectors" aria-labelledby="vectors-title">
+      <div class="wrap">
+        <h2 id="vectors-title">Three vector activities, one project</h2>
+        <p>Each activity starts from the one before it. A single star learns to move, more stars join it and get measured, and the lines between them turn into a game.</p>
+        <ol class="steps">
+          <li><a href="#vector-01">
+            <img src="assets/img/vector-01.jpg" width="809" height="451" alt="" loading="lazy">
+            <strong>01 Move</strong>
+            <span class="q">Where is the point?</span>
+            <span>One star, four direction buttons and a coordinate readout.</span>
+          </a></li>
+          <li><a href="#vector-02">
+            <img src="assets/img/vector-02.jpg" width="1078" height="607" alt="" loading="lazy">
+            <strong>02 Measure</strong>
+            <span class="q">How far is it?</span>
+            <span>Keeps the board and buttons. Adds many points, dragging, lines and distances.</span>
+          </a></li>
+          <li><a href="#vector-03">
+            <img src="assets/img/vector-03.jpg" width="1078" height="602" alt="" loading="lazy">
+            <strong>03 Untangle</strong>
+            <span class="q">Do the lines cross?</span>
+            <span>Keeps the points, dragging and lines. Adds the crossing test, ten levels and a win.</span>
+          </a></li>
+        </ol>
+      </div>
+
+      <article class="work wrap" id="vector-01">
+        <div class="text">
+          <p class="date">September 26, 2026</p>
+          <h2>Vector Activity 01</h2>
+          <p>A star on a coordinate plane. Four buttons push it along the X or Y axis, a fifth returns it to the origin, and a readout shows where it is.</p>
+          <p>Every press adds a vector to the star's position. Pressing +X and then +Y lands on the same spot as +Y and then +X, because the order of addition does not matter.</p>
+          <p class="formula">P′ = P + d · û <small>with d = 100 units and û the direction of the button</small></p>
+          <a class="btn" href="assets/files/vector-activity-01.pdf">Open the submission (PDF)</a>
+        </div>
+        <figure class="stack">
+          <img src="assets/img/vector-01-start.jpg" width="809" height="455" alt="The star at the origin, with the readout showing 0, 0" loading="lazy">
+          <img src="assets/img/vector-01.jpg" width="809" height="451" alt="The star up and to the right, with the readout showing 300, 200" loading="lazy">
+          <figcaption>From my submission: the star at the start, then at (300, 200), three steps right and two up</figcaption>
+        </figure>
+      </article>
+
+      <article class="work wrap" id="vector-02">
+        <div class="text">
+          <p class="date">October 3, 2026</p>
+          <h2>Vector Activity 02</h2>
+          <p>The same board and the same four buttons, but now it holds many points. You can add, select, drag and delete them, and every pair is joined by a line labeled with its length.</p>
+          <p>Selecting a point opens a panel that works out its distance from the origin step by step. I round to whole units first, so the printed numbers can be checked by hand.</p>
+          <p class="formula">d = √(x² + y²)</p>
+        </div>
+        <figure>
+          <video controls preload="none" poster="assets/img/vector-02.jpg" src="assets/video/vector-02.mp4"></video>
+          <img class="paper" src="assets/img/vector-02.jpg" alt="">
+          <figcaption><span class="web">Recording of my submission</span><span class="paper">Still from my recording</span></figcaption>
+        </figure>
+        <section class="demo" aria-label="Vector demo">
+          <div class="screen"><canvas id="vec" data-w="960" data-h="480" tabindex="0" aria-label="Coordinate plane. Drag a point, or use the arrow keys to move the selected one."></canvas></div>
+          <div class="panel">
+            <h3>Try it: drag a point</h3>
+            <div class="keys">
+              <button type="button" data-vec="-100,0">−X</button><button type="button" data-vec="100,0">+X</button>
+              <button type="button" data-vec="0,-100">−Y</button><button type="button" data-vec="0,100">+Y</button>
+            </div>
+            <div class="keys two"><button type="button" id="vec-add">Add point</button><button type="button" id="vec-del">Delete</button></div>
+            <p class="read" id="vec-read"></p>
+          </div>
+        </section>
+      </article>
+
+      <article class="work wrap" id="vector-03">
+        <div class="text">
+          <p class="date">October 10, 2026</p>
+          <h2>Vector Activity 03: Untangle</h2>
+          <p>The points and connecting lines from Activity 02 became a puzzle. Move the stars until no two lines cross, over ten levels that grow from 4 points to 13.</p>
+          <p>To know if two lines cross, the game asks which side of line AB the points C and D are on, then asks the same about A and B from line CD. If both pairs sit on opposite sides, the lines cross.</p>
+          <p>Each level is built backwards from a solved layout and then scrambled, so it can always be solved.</p>
+          <p class="formula">side = (B − A) × (P − A) / |B − A|</p>
+        </div>
+        <figure>
+          <video controls preload="none" poster="assets/img/vector-03.jpg" src="assets/video/vector-03.mp4"></video>
+          <img class="paper" src="assets/img/vector-03.jpg" alt="">
+          <figcaption><span class="web">Recording of my submission</span><span class="paper">Still from my recording</span></figcaption>
+        </figure>
+        <section class="demo" aria-label="Untangle demo">
+          <div class="screen"><canvas id="tangle" data-w="960" data-h="480" tabindex="0" aria-label="Untangle puzzle. Drag points until no lines cross. Press N to select the next point and the arrow keys to move it."></canvas></div>
+          <div class="panel">
+            <h3>Try it: untangle the lines</h3>
+            <p class="read" id="tangle-read" role="status"></p>
+            <div class="keys two"><button type="button" id="tangle-prev">Previous</button><button type="button" id="tangle-next">Next level</button></div>
+            <div class="keys two"><button type="button" id="tangle-reset">Reset</button><button type="button" id="tangle-solve">Show solution</button></div>
+          </div>
+        </section>
+      </article>
+    </section>
+
+    <article class="work wrap" id="shape-protocol">
+      <div class="text">
+        <p class="date">October 15, 2026</p>
+        <h2>TRS Lab: Shape Protocol</h2>
+        <p>Match the cyan arrow to the amber target using only the three basic transformations: translate, rotate and scale.</p>
+        <p>The game measures one error for each. A round is won when all three are inside their limits. Rotation uses the shortest way around, so 350° and 10° are 20° apart, not 340°.</p>
+        <p class="formula">position ≤ 0.10 u · rotation ≤ 2° · scale ≤ 0.05</p>
+        <p>A round pays 100 points, up to 50 more for speed and 50 for a perfect match. Each round in a row raises the multiplier by 0.25, up to ×2.</p>
+      </div>
+      <figure>
+        <video controls preload="none" poster="assets/img/shape-protocol.jpg" src="assets/video/shape-protocol.mp4"></video>
+        <img class="paper" src="assets/img/shape-protocol.jpg" alt="">
+        <figcaption><span class="web">Recording of the finished lab</span><span class="paper">Still from my recording</span></figcaption>
+        <img class="later" src="assets/img/shape-protocol-progress.png" width="1080" height="605" alt="Early build: a cyan arrow, an amber target and plain white buttons" loading="lazy">
+        <figcaption>Work in progress, October 10</figcaption>
+      </figure>
+      <section class="demo" aria-label="Transform demo">
+        <div class="screen"><canvas id="trs" data-w="960" data-h="480" tabindex="0" aria-label="Transform puzzle. Arrow keys move, Q and E rotate, Z and X scale."></canvas></div>
+        <div class="panel">
+          <h3>Try it: match the target</h3>
+          <div class="keys">
+            <button type="button" data-trs="left" aria-label="Move left">←</button><button type="button" data-trs="right" aria-label="Move right">→</button>
+            <button type="button" data-trs="down" aria-label="Move down">↓</button><button type="button" data-trs="up" aria-label="Move up">↑</button>
+            <button type="button" data-trs="ccw" aria-label="Rotate counterclockwise">⟲</button><button type="button" data-trs="cw" aria-label="Rotate clockwise">⟳</button>
+            <button type="button" data-trs="small" aria-label="Scale down">−</button><button type="button" data-trs="big" aria-label="Scale up">+</button>
+          </div>
+          <p class="read" id="trs-read"></p>
+          <p class="status" id="trs-status" role="status"></p>
+          <button type="button" id="trs-next">New target</button>
+        </div>
+      </section>
+    </article>
+
+    <article class="work wrap" id="liyab">
+      <div class="text">
+        <p class="date">September 22 to November 2026 · Group</p>
+        <h2 lang="fil">Liyab sa Kailaliman</h2>
+        <p>Our group submitted the concept document as <span lang="fil">Kalayo sa Ikairaruman</span>. The game that grew out of it carries this name.</p>
+        <p>It is a top-down action game drawn from Bicolano myth. A priest wakes in a dark cavern and must gather four Asuang Fragments while his sanity runs down.</p>
+        <p>His attack is a cone. An enemy is hit only when it is close enough and inside the angle he is facing. Holding the attack longer blends the range, angle and damage from their smallest to their largest values.</p>
+        <p class="formula">hit when |T| ≤ range and ∠(aim, T) ≤ angle / 2</p>
+        <p class="formula">value = min + (max − min) · charge</p>
+      </div>
+      <figure class="stack">
+        <img src="assets/img/liyab-cone.jpg" width="1915" height="1064" alt="Early prototype: the player fires an orange cone at enemies inside a purple ritual circle" loading="lazy">
+        <figcaption>Early prototype, October 27, before the final art went in</figcaption>
+      </figure>
+      <section class="demo" aria-label="Cone attack demo">
+        <div class="screen"><canvas id="cone" data-w="960" data-h="480" aria-label="Cone attack seen from above. Move the pointer or use the sliders to aim."></canvas></div>
+        <div class="panel">
+          <h3>Try it: aim the blast</h3>
+          <label>Charge <input type="range" id="cone-charge" min="0" max="100" value="35"></label>
+          <label>Aim <input type="range" id="cone-aim" min="-180" max="180" value="20"></label>
+          <p class="read" id="cone-read"></p>
+        </div>
+      </section>
+    </article>
+
+    <article class="work wrap" id="top-ako">
+      <div class="text">
+        <p class="date">November to December 2026 · Group</p>
+        <h2 lang="fil">Top Ako</h2>
+        <p>Our finished game: an endless runner based on <span lang="fil">luksong baka</span>, the street game where you leap over a crouching friend. Tap to run faster, then jump once at the right moment.</p>
+        <p>The jump is projectile motion. Speed sets the height, and gravity then decides the launch velocity and the time in the air. The best take-off puts the top of the arc right over the other player. Within 0.06 seconds of it is Perfect.</p>
+        <p class="formula">v₀ = √(2gh) · t = 2√(2h / g) · length = v(t + 0.03)</p>
+        <p class="team"><strong>Sibat Studios:</strong> Roniel Guiruela (project lead, game systems, logo and interface), Mark Madera (character sprites), Christian James Leona (NPC art), Emil Rey (parallax backgrounds), Mark Jan Purisima (visual effects), Mojib Talib (sound effects)</p>
+        <a class="btn" href="assets/files/top-ako-pitch-deck.pptx" download>Download the pitch deck</a>
+      </div>
+      <figure class="stack">
+        <img src="assets/img/main-menu.jpg" width="1600" height="900" alt="Top Ako main menu" loading="lazy">
+        <img src="assets/img/hud-street.jpg" width="1600" height="900" alt="Top Ako gameplay on a neighborhood street" loading="lazy">
+      </figure>
+      <section class="demo" aria-label="Jump demo">
+        <div class="screen"><canvas id="jump" data-w="960" data-h="480" aria-label="Side view of the jump arc at the chosen speed"></canvas></div>
+        <div class="panel">
+          <h3>Try it: run and jump</h3>
+          <label>Running speed <input type="range" id="jump-speed" min="4" max="12" step="0.1" value="8"></label>
+          <button type="button" id="jump-go">Jump</button>
+          <p class="read" id="jump-read"></p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <img src="assets/img/street.jpg" width="2400" height="338" alt="" loading="lazy">
+    <div class="wrap">
+      <p><strong>Roniel A. Guiruela</strong>, BSEMC - GD3B<br>Applied Mathematics in Games, 2026</p>
+      <p class="web">Built with plain HTML, CSS and JavaScript. The demos are web versions of the math in my Unity projects, not the full games.</p>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
